@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>✿ mчsєungmíníkím // Mindloom Sanctuary ✿</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 18px 10px 60px 10px;
+      background-color: #0b0814;
+      background-image: radial-gradient(circle at top, #271347 0%, #0b0814 85%);
+      color: #f4eeff;
+      font-family: "Courier New", Courier, monospace;
+    }
+    .desktop-frame {
+      width: 96%;
+      max-width: 1140px;
+      margin: 0 auto;
+      background-color: rgba(20, 15, 36, 0.92);
+      border: 2px solid #b57bff;
+      border-radius: 16px;
+      box-shadow: 0 0 28px rgba(181, 123, 255, 0.35);
+      overflow: hidden;
+    }
+    /* TOP ILLUSTRATED HERO BANNER */
+    .hero-banner {
+      position: relative;
+      height: 190px;
+      background-image: linear-gradient(180deg, rgba(15,10,30,0.25), rgba(20,15,36,0.95)), url('banner.png');
+      background-size: cover;
+      background-position: center top;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 18px 22px;
+      border-bottom: 2px solid #9d5cff;
+    }
+    .hero-title {
+      margin: 0;
+      font-size: clamp(18px, 4vw, 30px);
+      color: #ffffff;
+      text-shadow: 0 0 10px #c67bff, 0 0 20px #7f39fb;
+      word-break: break-word;
+    }
+    .hero-sub {
+      margin: 4px 0 0 0;
+      font-size: 12px;
+      color: #e0c6ff;
+      letter-spacing: 2px;
+    }
+    /* COLLAPSIBLE TOP NAVIGATION BAR */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 14px;
+      background: linear-gradient(90deg, #2b1954, #1c1238);
+      border-bottom: 2px solid #7d4cdb;
+    }
+    details.nav-drop {
+      position: relative;
+      background-color: #130c26;
+      border: 1px solid #b57bff;
+      border-radius: 20px;
+    }
+    details.nav-drop summary {
+      padding: 6px 14px;
+      cursor: pointer;
+      list-style: none;
+      font-size: 12px;
+      font-weight: bold;
+      color: #f3e5ff;
+    }
+    .drop-panel {
+      padding: 10px 14px;
+      border-top: 1px dashed #7d4cdb;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+    }
+    .drop-panel a { color: #d8b4fe; text-decoration: none; }
+    .drop-panel a:hover { color: #ffffff; text-decoration: underline; }
+    /* 3-COLUMN MINDLOOM DESKTOP GRID */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 230px 1fr 230px;
+      gap: 14px;
+      padding: 16px;
+    }
+    @media (max-width: 860px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+    /* COLLAPSIBLE RETRO WIDGET BOXES */
+    details.widget-box {
+      margin-bottom: 12px;
+      background-color: #161029;
+      border: 1px solid #9d5cff;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    details.widget-box summary {
+      padding: 9px 12px;
+      cursor: pointer;
+      list-style: none;
+      background: linear-gradient(90deg, #3c2175, #231447);
+      font-size: 13px;
+      font-weight: bold;
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .widget-body {
+      padding: 12px;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    .pill-btn {
+      display: block;
+      margin-bottom: 7px;
+      padding: 8px 10px;
+      background-color: #0d081a;
+      border: 1px solid #7d4cdb;
+      border-left: 4px solid #e879f9;
+      border-radius: 8px;
+      color: #f4eeff;
+      text-decoration: none;
+      font-size: 12px;
+    }
+    .pill-btn:hover { background-color: #26164a; }
+    .counter-led {
+      background-color: #07040f;
+      border: 1px solid #e879f9;
+      border-radius: 6px;
+      padding: 6px;
+      text-align: center;
+      color: #f0abfc;
+      letter-spacing: 3px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="desktop-frame">
+
+  <!-- HERO HEADER -->
+  <header class="hero-banner">
+    <h1 class="hero-title">✿▰▰✿⁎⁎⇲mчsєungmíníkím⇱⁎⁎✿▰▰✿</h1>
+    <p class="hero-sub">✦ DREAM &bull; CREATE &bull; EXPLORE &bull; QUANTUM ART LAB ✦</p>
+  </header>
+
+  <!-- TOP COLLAPSIBLE PILL NAVIGATION -->
+  <nav class="nav-bar">
+    <details class="nav-drop">
+      <summary>&#9733; Directory &#9662;</summary>
+      <div class="drop-panel">
+        <a href="https://wordpress.com">&#10022; WordPress Classroom</a>
+        <a href="symbols.html">&#10022; Symbol Generator</a>
+        <a href="oracle.html">&#10022; Mood &amp; Link Oracle</a>
+      </div>
+    </details>
+    <details class="nav-drop">
+      <summary>&#9829; Gallery &amp; Art &#9662;</summary>
+      <div class="drop-panel">
+        <a href="#">&#10022; Creature Frames</a>
+        <a href="#">&#10022; Painter Genotypes</a>
+        <a href="#">&#10022; Pixel Shrines</a>
+      </div>
+    </details>
+    <details class="nav-drop">
+      <summary>&#9883; Code Labs &#9662;</summary>
+      <div class="drop-panel">
+        <a href="#">&#10022; CSS Mesh Overlays</a>
+        <a href="#">&#10022; HTML Badge Maker</a>
+      </div>
+    </details>
+  </nav>
+
+  <!-- 3-COLUMN BENTO DESKTOP -->
+  <div class="main-grid">
+
+    <!-- LEFT COLUMN: MUSIC PLAYER, QUICK LINKS, VISITORS, MOOD -->
+    <aside>
+      <details open class="widget-box">
+        <summary><span>&#9835; Nocturnal Deck</span><span>&#9662;</span></summary>
+        <div class="widget-body" style="text-align:center;">
+          <img src="hero-art.png" alt="Pixel Catgirl" style="width:100%;height:110px;object-fit:cover;border-radius:8px;border:1px solid #b57bff;margin-bottom:8px;">
+          <div style="color:#e879f9;font-weight:bold;">&#9654; Midnight Lofi &amp; SKZ</div>
+          <div style="font-size:11px;color:#c4b5fd;">&#9664;&#9664; &nbsp; &#10074;&#10074; &nbsp; &#9654;&#9654;</div>
+        </div>
+      </details>
+
+      <details open class="widget-box">
+        <summary><span>&#10023; Quick Links</span><span>&#9662;</span></summary>
+        <div class="widget-body">
+          <a class="pill-btn" href="https://wordpress.com">&#9734; My WordPress Journal</a>
+          <a class="pill-btn" href="symbols.html">&#9734; Generator Vault</a>
+          <a class="pill-btn" href="#">&#9734; Design Notes</a>
+        </div>
+      </details>
+
+      <details open class="widget-box">
+        <summary><span>&#10023; Visitors &amp; Mood</span><span>&#9662;</span></summary>
+        <div class="widget-body">
+          <div class="counter-led">&#9829; 0000247 &#9829;</div>
+          <div style="margin-top:8px;text-align:center;color:#d8b4fe;">Mood: <strong>Dreamy &amp; Coding &#9825;</strong></div>
+        </div>
+      </details>
+    </aside>
+    <!-- CENTER COLUMN: ILLUSTRATED HERO STAGE & FEATURED MODULES -->
+    <main>
+      <div style="background-color:#161029;border:1px solid #b57bff;border-radius:14px;padding:16px;margin-bottom:14px;">
+        <img src="hero-art.png" alt="Astral Pixel Catgirl & Floating Castle" style="width:100%;max-height:340px;object-fit:cover;border-radius:10px;border:2px solid #e879f9;display:block;margin-bottom:14px;">
+
+        <div style="text-align:center;">
+          <h2 style="margin:0 0 6px 0;color:#e879f9;font-size:20px;">&#9733; Welcome to the Sanctuary &#9733;</h2>
+          <p style="margin:0 0 14px 0;font-size:13px;color:#e9d5ff;line-height:1.6;">
+            A universe of thoughts, colors, and chaos &hearts; Explore where quantum painting meets hand-coded web architecture.
+          </p>
+          <a href="symbols.html" style="display:inline-block;padding:10px 22px;background:linear-gradient(90deg,#9333ea,#db2777);border:1px solid #f5d0fe;border-radius:25px;color:#ffffff;font-weight:bold;text-decoration:none;font-size:13px;box-shadow:0 0 14px rgba(219,39,119,0.5);">
+            Dive into the Generators &rarr; &#9733;
+          </a>
+        </div>
+      </div>
+
+      <!-- COLLAPSIBLE FEATURED MODULES BENTO -->
+      <details open class="widget-box">
+        <summary><span>&#10023; Featured Generator Labs</span><span>&#9662;</span></summary>
+        <div class="widget-body" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;">
+          <a class="pill-btn" href="symbols.html" style="margin:0;text-align:center;">
+            <strong style="color:#e879f9;display:block;">Painter Genotypes</strong>
+            <span style="font-size:11px;color:#c4b5fd;">Art &bull; Style DNA</span>
+          </a>
+          <a class="pill-btn" href="oracle.html" style="margin:0;text-align:center;">
+            <strong style="color:#e879f9;display:block;">Quantum Lab</strong>
+            <span style="font-size:11px;color:#c4b5fd;">Math &bull; Fractals</span>
+          </a>
+          <a class="pill-btn" href="badges.html" style="margin:0;text-align:center;">
+            <strong style="color:#e879f9;display:block;">Creature Frames</strong>
+            <span style="font-size:11px;color:#c4b5fd;">Blueprints &bull; UI</span>
+          </a>
+        </div>
+      </details>
+    </main>
+
+    <!-- RIGHT COLUMN: TODAY'S INSPIRATION & STAY CONNECTED -->
+    <aside>
+      <details open class="widget-box">
+        <summary><span>Today&rsquo;s Inspiration &#9733;</span><span>&#9662;</span></summary>
+        <div class="widget-body" style="text-align:center;">
+          <img src="banner.png" alt="Cosmic Cat Inspiration" style="width:100%;height:130px;object-fit:cover;border-radius:8px;border:1px solid #9d5cff;margin-bottom:8px;">
+          <em style="color:#e9d5ff;font-size:11px;">&ldquo;In chaos, we bloom.&rdquo;</em>
+        </div>
+      </details>
+
+      <details open class="widget-box">
+        <summary><span>Stay Connected &#9825;</span><span>&#9662;</span></summary>
+        <div class="widget-body">
+          <a class="pill-btn" href="https://wordpress.com">&#9998; WordPress Blog</a>
+          <a class="pill-btn" href="#">&#9829; Pinterest Boards</a>
+          <a class="pill-btn" href="#">&#9734; Guestbook</a>
+        </div>
+      </details>
+    </aside>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer style="text-align:center;padding:14px;border-top:1px dashed #7d4cdb;font-size:12px;color:#d8b4fe;">
+    &#9790; &#129419; THE HOLLOW IS ABYSMAL // HAND-CODED ON NEKOWEB &#129419; &#9790;
+  </footer>
+
+</div>
+
+</body>
+</html>
+
