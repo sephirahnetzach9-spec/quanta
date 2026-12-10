@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>✦ QUANTA // Title Entrance &amp; K-Lyric Typography Studio ✦</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;800&family=Fredoka:wght@500;700&family=Noto+Sans+KR:wght@400;700;900&family=Plus+Jakarta+Sans:wght@400;600;700&family=Press+Start+2P&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-color: #0b0814;
+      --bg-grad: radial-gradient(circle at top, #271347 0%, #0b0814 85%);
+      --panel-bg: rgba(22, 16, 41, 0.9);
+      --frame-bg: rgba(16, 11, 31, 0.94);
+      --accent: #e879f9;
+      --accent-2: #00f5d4;
+      --gold: #fee440;
+      --border-color: #b57bff;
+      --text-color: #f4eeff;
+      --muted-color: #d8b4fe;
+      --radius: 14px;
+
+      /* Dynamic Typography & Choreography Tokens */
+      --font-display: 'Cinzel Decorative', serif;
+      --font-body: 'Space Mono', monospace;
+      --font-hangul: 'Noto Sans KR', sans-serif;
+      --font-roman: 'Plus Jakarta Sans', sans-serif;
+      --base-size: 16px;
+      --scale-ratio: 1.333;
+      --display-weight: 800;
+      --display-tracking: 0.06em;
+      --enter-name: anamorphicReveal;
+      --enter-duration: 1000ms;
+      --enter-delay: 0ms;
+      --enter-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 16px 10px 60px;
+      background-color: var(--bg-color);
+      background-image: var(--bg-grad);
+      color: var(--text-color);
+      font-family: 'Space Mono', monospace;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .studio-shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      background: var(--frame-bg);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius);
+      box-shadow: 0 0 32px rgba(181, 123, 255, 0.28);
+      overflow: hidden;
+    }
+
+    /* TOP WINAMP SKIN & NAV BAR */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      background: rgba(10, 6, 22, 0.94);
+      border-bottom: 1px solid var(--border-color);
+      font-size: 12px;
+    }
+
+    .top-bar h1 {
+      margin: 0;
+      font-family: 'Syne', sans-serif;
+      font-size: 15px;
+      color: var(--accent-2);
+      letter-spacing: 0.5px;
+    }
+
+    .bar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    select, input[type="text"], input[type="number"], input[type="range"], textarea {
+      background: rgba(11, 8, 22, 0.92);
+      color: var(--text-color);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-family: inherit;
+      font-size: 12px;
+    }
+
+    .btn {
+      background: rgba(24, 16, 48, 0.95);
+      color: var(--text-color);
+      border: 1px solid var(--accent-2);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn:hover { background: rgba(66, 33, 125, 0.9); transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(90deg, #9333ea, #db2777);
+      border-color: #f5d0fe;
+      color: #fff;
+    }
+
+    /* MAIN WORKSPACE LAYOUT */
+    .workspace {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 16px;
+      padding: 16px;
+    }
+
+    @media (max-width: 920px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .controls-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--panel-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+
+    .card-title {
+      margin: 0 0 10px;
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      color: var(--accent);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px dashed rgba(181, 123, 255, 0.4);
+      padding-bottom: 6px;
+    }
+
+    .field { margin-bottom: 9px; }
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted-color);
+      margin-bottom: 4px;
+    }
+    .field select, .field input[type="text"], .field input[type="range"] { width: 100%; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* STAGE & PREVIEW */
+    .stage-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .stage-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mode-tabs { display: flex; gap: 6px; }
+    .mode-tab {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: rgba(13, 8, 26, 0.9);
+      color: var(--muted-color);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .mode-tab.active {
+      background: var(--accent);
+      color: #0b0814;
+      font-weight: bold;
+      border-color: #fff;
+    }
+
+    .preview-stage {
+      position: relative;
+      min-height: 310px;
+      border-radius: var(--radius);
+      border: 2px solid var(--border-color);
+      background: radial-gradient(circle at center, rgba(60, 30, 110, 0.55), rgba(8, 5, 18, 0.96));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 28px 20px;
+      overflow: hidden;
+    }
+
+    /* SURFACE COATINGS */
+    .surface-clean { color: var(--text-color); }
+
+    .surface-gold-foil {
+      background: linear-gradient(180deg, #fff6b3 0%, #fee440 45%, #d49b00 75%, #fff099 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 12px rgba(254, 228, 64, 0.45));
+    }
+
+    .surface-crt-glow {
+      color: #00f5d4;
+      text-shadow: 0 0 8px #00f5d4, 0 0 20px rgba(0, 245, 212, 0.7), 2px 0 #ff2a85;
+    }
+
+    .surface-kawaii-sticker {
+      color: #ffffff;
+      -webkit-text-stroke: 2px #ff2a85;
+      paint-order: stroke fill;
+      text-shadow: 0 5px 0 #9b5de5, 0 10px 20px rgba(255, 42, 133, 0.45);
+    }
+
+    .surface-aero-glass {
+      color: #e0fbfc;
+      text-shadow: 0 2px 14px rgba(0, 180, 216, 0.85), 0 0 2px #ffffff;
+    }
+
+    /* TITLE ENTRANCE KEYFRAMES */
+    @keyframes anamorphicReveal {
+      0% {
+        opacity: 0;
+        letter-spacing: 0.42em;
+        filter: blur(10px);
+        transform: scaleX(1.18) scaleY(0.92);
+      }
+      100% {
+        opacity: 1;
+        letter-spacing: var(--display-tracking);
+        filter: blur(0);
+        transform: scaleX(1) scaleY(1);
+      }
+    }
+
+    @keyframes impactSnap {
+      0% { opacity: 0; transform: scale(2.1) rotate(-3deg); filter: blur(6px); }
+      65% { opacity: 1; transform: scale(0.94) rotate(1deg); filter: blur(0); }
+      82% { transform: scale(1.03) rotate(0deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    @keyframes hudSnap {
+      0% { opacity: 0; clip-path: inset(0 100% 0 0); transform: translateX(-16px); }
+      40% { opacity: 1; clip-path: inset(0 35% 0 0); transform: translateX(4px); }
+      70% { clip-path: inset(0 10% 0 0); transform: translateX(-2px); }
+      100% { opacity: 1; clip-path: inset(0 0 0 0); transform: translateX(0); }
+    }
+
+    @keyframes lyricSoftRise {
+      0% { opacity: 0; transform: translateY(18px); filter: blur(4px); }
+      100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+
+    .entrance-active {
+      animation: var(--enter-name) var(--enter-duration) var(--enter-ease) var(--enter-delay) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .entrance-active {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        clip-path: none !important;
+      }
+    }
+
+    /* STAGE SPECIMEN ELEMENTS */
+    .kicker-badge {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      margin-bottom: 10px;
+      padding: 4px 12px;
+      border: 1px solid var(--accent-2);
+      border-radius: 999px;
+      background: rgba(0, 245, 212, 0.08);
+    }
+
+    .specimen-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: var(--display-weight);
+      letter-spacing: var(--display-tracking);
+      font-size: calc(var(--base-size) * var(--scale-ratio) * var(--scale-ratio) * 1.45);
+      line-height: 1.15;
+    }
+
+    .specimen-sub {
+      margin: 12px 0 0;
+      max-width: 60ch;
+      font-family: var(--font-body);
+      font-size: var(--base-size);
+      color: var(--muted-color);
+      line-height: 1.6;
+    }
+
+    /* K-LYRIC TRIPLE-TRACK DISPLAY */
+    .lyric-stack {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+      max-width: 680px;
+    }
+
+    .lyric-stack.active { display: flex; }
+
+    .lyric-hangul {
+      font-family: var(--font-hangul);
+      font-size: calc(var(--base-size) * var(--scale-ratio) * 1.45);
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .lyric-roman {
+      font-family: var(--font-roman);
+      font-size: calc(var(--base-size) * 1.08);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--accent-2);
+    }
+
+    .lyric-eng {
+      font-family: var(--font-body);
+      font-size: calc(var(--base-size) * 0.94);
+      color: var(--muted-color);
+      font-style: italic;
+    }
+
+    .karaoke-bar {
+      margin: 10px auto 0;
+      width: 70%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.15);
+      overflow: hidden;
+    }
+
+    .karaoke-fill {
+      height: 100%;
+      width: 64%;
+      background: linear-gradient(90deg, var(--accent-2), var(--accent));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* SCALE LADDER & CODE OUTPUT */
+    .scale-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 8px;
+    }
+
+    .scale-step {
+      background: rgba(11, 8, 22, 0.88);
+      border: 1px solid rgba(181, 123, 255, 0.4);
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 11px;
+    }
+
+    textarea.code-box {
+      width: 100%;
+      min-height: 155px;
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--accent-2);
+      resize: vertical;
+    }
+  </style>
+</head>
+<body>
+
+<div class="studio-shell">
+  <!-- TOP NAVIGATION & WINAMP SKIN DECK -->
+  <div class="top-bar">
+    <h1>✦ QUANTA // TITLE ENTRANCE &amp; K-LYRIC TYPOGRAPHY STUDIO</h1>
+    <div class="bar-actions">
+      <label for="skinSelect" style="color:var(--muted-color);">Skin:</label>
+      <select id="skinSelect" onchange="applySkinById(this.value)">
+        <option value="quanta-starter">Quanta Galaxy Shrine</option>
+      </select>
+      <a class="btn" href="index.html">&larr; Hub</a>
+      <a class="btn" href="https://myminiseungkim.nekoweb.org/">Nekoweb</a>
+      <a class="btn" href="feed.xml">RSS</a>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <!-- LEFT COLUMN: ONTOLOGICAL CONTROLS -->
+    <div class="controls-col">
+
+      <!-- 1. REPOSITORY & GENRE PRESETS -->
+      <div class="card">
+        <h2 class="card-title"><span>01. REPO &amp; GENRE PRESETS</span><span>JSON</span></h2>
+        <div class="field">
+          <label>Load Preset (from data/presets.json + Built-ins)</label>
+          <select id="presetSelect" onchange="applyPresetById(this.value)"></select>
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label>Display Font</label>
+            <select id="fontDisplay" onchange="updateStudio()">
+              <option value="'Cinzel Decorative', serif">Cinzel Decorative</option>
+              <option value="'Cinzel', serif">Cinzel Prestige</option>
+              <option value="'Syne', sans-serif">Syne Avant-Garde</option>
+              <option value="'Press Start 2P', monospace">Press Start 2P (HUD)</option>
+              <option value="'Fredoka', sans-serif">Fredoka Bubble</option>
+              <option value="'Noto Sans KR', sans-serif">Noto Sans KR</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Surface Finish</label>
+            <select id="surfaceSelect" onchange="updateStudio()">
+              <option value="surface-gold-foil">24k Cinema Gold Foil</option>
+              <option value="surface-crt-glow">CRT HUD Neon Glow</option>
+              <option value="surface-kawaii-sticker">Kawaii Pop Sticker</option>
+              <option value="surface-aero-glass">Frutiger Aero Glass</option>
+              <option value="surface-clean">Clean Editorial Ink</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. TITLE ENTRANCE CHOREOGRAPHY -->
+      <div class="card">
+        <h2 class="card-title"><span>02. ENTRANCE CHOREOGRAPHY</span><span>ACT I</span></h2>
+        <div class="field">
+          <label>Entrance Keyframes Archetype</label>
+          <select id="entranceSelect" onchange="updateStudio(true)">
+            <option value="anamorphicReveal">Cinema: Anamorphic Tracking Unfurl</option>
+            <option value="impactSnap">Anime: Impact Smear &amp; Snap</option>
+            <option value="hudSnap">Game: Tactical HUD Lock-On</option>
+            <option value="lyricSoftRise">K-Lyric: Soft Ballad Rise</option>
+          </select>
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label>Duration <span id="durVal">1000ms</span></label>
+            <input type="range" id="durRange" min="300" max="2400" step="50" value="1000" oninput="updateStudio(true)" />
+          </div>
+          <div class="field">
+            <label>Delay <span id="delayVal">0ms</span></label>
+            <input type="range" id="delayRange" min="0" max="1000" step="50" value="0" oninput="updateStudio(true)" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Easing Curve</label>
+          <select id="easeSelect" onchange="updateStudio(true)">
+            <option value="cubic-bezier(0.22, 1, 0.36, 1)">Expo Cinema Out</option>
+            <option value="cubic-bezier(0.34, 1.56, 0.64, 1)">Anime Overshoot Bounce</option>
+            <option value="steps(6, end)">Retro Game Stepped (6f)</option>
+            <option value="ease-out">Smooth Lyric Ease-Out</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 3. MODULAR TYPE SCALE MATH -->
+      <div class="card">
+        <h2 class="card-title"><span>03. MODULAR TYPE SCALE</span><span>MATH</span></h2>
+        <div class="two-col">
+          <div class="field">
+            <label>Base Size <span id="baseVal">16px</span></label>
+            <input type="range" id="baseRange" min="13" max="20" step="1" value="16" oninput="updateStudio()" />
+          </div>
+          <div class="field">
+            <label>Scale Ratio</label>
+            <select id="ratioSelect" onchange="updateStudio()">
+              <option value="1.2">1.200 — Minor Third</option>
+              <option value="1.25">1.250 — Major Third</option>
+              <option value="1.333" selected>1.333 — Perfect Fourth</option>
+              <option value="1.414">1.414 — Augmented Fourth</option>
+              <option value="1.618">1.618 — Golden Ratio (φ)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Display Tracking <span id="trackVal">0.06em</span></label>
+          <input type="range" id="trackRange" min="-0.02" max="0.25" step="0.01" value="0.06" oninput="updateStudio()" />
+        </div>
+      </div>
+
+      <!-- 4. LIVE TEXT & K-LYRIC INPUTS -->
+      <div class="card">
+        <h2 class="card-title"><span>04. SPECIMEN &amp; K-LYRIC TEXT</span><span>한글/EN</span></h2>
+        <div class="field">
+          <label>Title / Headline Text</label>
+          <input type="text" id="titleInput" value="CHRONO SYMPHONY // ACT I" oninput="updateStudio()" />
+        </div>
+        <div class="field">
+          <label>Hangul (한글)</label>
+          <input type="text" id="hangulInput" value="별빛이 내리는 밤에 우린 춤을 춰" oninput="updateStudio()" />
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label>Romanization</label>
+            <input type="text" id="romanInput" value="Byeolbichi naerineun bame urin chumeul chwo" oninput="updateStudio()" />
+          </div>
+          <div class="field">
+            <label>English Translation</label>
+            <input type="text" id="engInput" value="Under the falling starlight, we dance" oninput="updateStudio()" />
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN: LIVE STAGE, SCALE LADDER & CODE EXPORT -->
+    <div class="stage-col">
+
+      <div class="stage-toolbar">
+        <div class="mode-tabs">
+          <button class="mode-tab active" id="tabTitle" onclick="switchStageMode('title')">🎬 Title Entrance Stage</button>
+          <button class="mode-tab" id="tabLyric" onclick="switchStageMode('lyric')">🎤 K-Lyric Karaoke Stage</button>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-primary" onclick="replayEntrance()">↻ REPLAY ENTRANCE</button>
+          <button class="btn" onclick="copyCssOutput()">📋 COPY CSS</button>
+        </div>
+      </div>
+
+      <!-- LIVE INTERACTIVE STAGE -->
+      <div class="preview-stage">
+        <div class="kicker-badge" id="kickerBadge">CINEMA // ANAMORPHIC TITLE</div>
+
+        <!-- TITLE MODE -->
+        <div id="titleStageBlock" class="entrance-active">
+          <h2 class="specimen-title surface-gold-foil" id="specimenTitle">CHRONO SYMPHONY // ACT I</h2>
+          <p class="specimen-sub" id="specimenSub">
+            Engineered with modular ratio math, reduced-motion accessibility, and switchable Winamp-style skin tokens.
+          </p>
+        </div>
+
+        <!-- K-LYRIC TRIPLE-TRACK MODE -->
+        <div id="lyricStageBlock" class="lyric-stack">
+          <div class="lyric-hangul surface-gold-foil" id="stageHangul">별빛이 내리는 밤에 우린 춤을 춰</div>
+          <div class="lyric-roman" id="stageRoman">Byeolbichi naerineun bame urin chumeul chwo</div>
+          <div class="lyric-eng" id="stageEng">Under the falling starlight, we dance</div>
+          <div class="karaoke-bar"><div class="karaoke-fill" id="karaokeFill"></div></div>
+        </div>
+      </div>
+
+      <!-- MODULAR SCALE LADDER -->
+      <div class="card">
+        <h2 class="card-title"><span>COMPUTED MODULAR SCALE LADDER</span><span id="ratioBadge">Ratio: 1.333</span></h2>
+        <div class="scale-grid" id="scaleGrid"></div>
+      </div>
+
+      <!-- GENERATED CSS & KEYFRAMES OUTPUT -->
+      <div class="card">
+        <h2 class="card-title">
+          <span>EXPORTABLE CSS TOKENS, KEYFRAMES &amp; REDUCED-MOTION FALLBACK</span>
+          <span id="copyStatus" style="color:var(--accent-2);font-size:11px;">Ready</span>
+        </h2>
+        <textarea class="code-box" id="cssOutput" readonly></textarea>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  const fallbackSkins = [
+    {
+      id: "quanta-starter",
+      name: "Quanta Galaxy Shrine (Starter)",
+      bg: "#0b0814",
+      panel: "rgba(22, 16, 41, 0.9)",
+      frame: "rgba(16, 11, 31, 0.94)",
+      accent: "#e879f9",
+      secondary: "#00f5d4",
+      border: "#b57bff",
+      text: "#f4eeff",
+      muted: "#d8b4fe",
+      radius: "14px"
+    },
+    {
+      id: "kawaii-milk",
+      name: "Strawberry Milk Pastel",
+      bg: "#fff0f6",
+      panel: "rgba(255, 255, 255, 0.94)",
+      frame: "rgba(255, 246, 250, 0.96)",
+      accent: "#ff5ca8",
+      secondary: "#7209b7",
+      border: "#ff9ebb",
+      text: "#2b193d",
+      muted: "#7a4988",
+      radius: "20px"
+    },
+    {
+      id: "frutiger-aero",
+      name: "2006 Aero Glass",
+      bg: "#d8f3ff",
+      panel: "rgba(240, 250, 255, 0.92)",
+      frame: "rgba(232, 248, 255, 0.95)",
+      accent: "#0096c7",
+      secondary: "#2a9d8f",
+      border: "#48cae4",
+      text: "#032b43",
+      muted: "#1d5c78",
+      radius: "16px"
+    },
+    {
+      id: "winamp-classic",
+      name: "Classic 90s Winamp Deck",
+      bg: "#191923",
+      panel: "rgba(41, 41, 56, 0.95)",
+      frame: "rgba(28, 28, 40, 0.97)",
+      accent: "#00ff00",
+      secondary: "#ffea00",
+      border: "#6c757d",
+      text: "#e6e6e6",
+      muted: "#adb5bd",
+      radius: "4px"
+    }
+  ];
+
+  const builtInPresets = [
+    {
+      id: "cinema-anamorphic-01",
+      title: "Anamorphic Title Curtain",
+      category: "Cinema",
+      fontFamily: "'Cinzel Decorative', serif",
+      scaleRatio: 1.414,
+      surfaceClass: "surface-gold-foil",
+      entranceKeyframes: "anamorphicReveal",
+      choreography: { durationMs: 1100, delayMs: 0, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+    },
+    {
+      id: "anime-impact-01",
+      title: "Shojo / Shonen Impact Cut-In",
+      category: "Animation",
+      fontFamily: "'Syne', sans-serif",
+      scaleRatio: 1.333,
+      surfaceClass: "surface-kawaii-sticker",
+      entranceKeyframes: "impactSnap",
+      choreography: { durationMs: 650, delayMs: 0, easing: "cubic-bezier(0.34, 1.56, 0.64, 1)" }
+    },
+    {
+      id: "game-hud-lockon-01",
+      title: "Tactical HUD Lock-On",
+      category: "Game",
+      fontFamily: "'Press Start 2P', monospace",
+      scaleRatio: 1.25,
+      surfaceClass: "surface-crt-glow",
+      entranceKeyframes: "hudSnap",
+      choreography: { durationMs: 650, delayMs: 0, easing: "steps(6, end)" }
+    },
+    {
+      id: "klyric-ost-ballad-01",
+      title: "K-Drama OST Triple-Track Lyric",
+      category: "Karaoke / Lyric",
+      fontFamily: "'Noto Sans KR', sans-serif",
+      scaleRatio: 1.333,
+      surfaceClass: "surface-aero-glass",
+      entranceKeyframes: "lyricSoftRise",
+      choreography: { durationMs: 800, delayMs: 50, easing: "ease-out" },
+      lyricKit: {
+        sampleHangul: "별빛이 내리는 밤에 우린 춤을 춰",
+        sampleRomanized: "Byeolbichi naerineun bame urin chumeul chwo",
+        sampleEnglish: "Under the falling starlight, we dance"
+      }
+    }
+  ];
+
+  let skinRegistry = [...fallbackSkins];
+  let presetRegistry = [...builtInPresets];
+  let currentMode = "title";
+
+  function applySkinById(skinId) {
+    const skin = skinRegistry.find(s => s.id === skinId) || skinRegistry[0];
+    if (!skin) return;
+    const root = document.documentElement;
+    root.style.setProperty("--bg-color", skin.bg || "#0b0814");
+    root.style.setProperty("--bg-grad", `radial-gradient(circle at top, ${skin.border || "#271347"}33 0%, ${skin.bg || "#0b0814"} 85%)`);
+    root.style.setProperty("--panel-bg", skin.panel || "rgba(22, 16, 41, 0.9)");
+    root.style.setProperty("--frame-bg", skin.frame || skin.panel || "rgba(16, 11, 31, 0.94)");
+    root.style.setProperty("--accent", skin.accent || "#e879f9");
+    root.style.setProperty("--accent-2", skin.secondary || "#00f5d4");
+    root.style.setProperty("--border-color", skin.border || "#b57bff");
+    root.style.setProperty("--text-color", skin.text || "#f4eeff");
+    root.style.setProperty("--muted-color", skin.muted || "#d8b4fe");
+    root.style.setProperty("--radius", skin.radius || "14px");
+    localStorage.setItem("quanta_active_skin", skin.id);
+    const sel = document.getElementById("skinSelect");
+    if (sel) sel.value = skin.id;
+  }
+
+  function switchStageMode(mode) {
+    currentMode = mode;
+    document.getElementById("tabTitle").classList.toggle("active", mode === "title");
+    document.getElementById("tabLyric").classList.toggle("active", mode === "lyric");
+    document.getElementById("titleStageBlock").style.display = mode === "title" ? "block" : "none";
+    document.getElementById("lyricStageBlock").classList.toggle("active", mode === "lyric");
+    replayEntrance();
+  }
+
+  function replayEntrance() {
+    const target = currentMode === "title"
+      ? document.getElementById("titleStageBlock")
+      : document.getElementById("lyricStageBlock");
+    target.classList.remove("entrance-active");
+    void target.offsetWidth;
+    target.classList.add("entrance-active");
+
+    if (currentMode === "lyric") {
+      const fill = document.getElementById("karaokeFill");
+      fill.style.width = "12%";
+      requestAnimationFrame(() => { fill.style.width = "88%"; });
+    }
+  }
+
+  function applyPresetById(id) {
+    const p = presetRegistry.find(item => item.id === id);
+    if (!p) return;
+
+    const fontSel = document.getElementById("fontDisplay");
+    if ([...fontSel.options].some(o => o.value === p.fontFamily)) {
+      fontSel.value = p.fontFamily;
+    }
+    if (p.surfaceClass) document.getElementById("surfaceSelect").value = p.surfaceClass;
+    if (p.entranceKeyframes) document.getElementById("entranceSelect").value = p.entranceKeyframes;
+    if (p.scaleRatio) {
+      const rSel = document.getElementById("ratioSelect");
+      if ([...rSel.options].some(o => Number(o.value) === Number(p.scaleRatio))) {
+        rSel.value = String(p.scaleRatio);
+      }
+    }
+    if (p.choreography) {
+      if (p.choreography.durationMs != null) document.getElementById("durRange").value = p.choreography.durationMs;
+      if (p.choreography.delayMs != null) document.getElementById("delayRange").value = p.choreography.delayMs;
+      if (p.choreography.easing) {
+        const eSel = document.getElementById("easeSelect");
+        if ([...eSel.options].some(o => o.value === p.choreography.easing)) {
+          eSel.value = p.choreography.easing;
+        }
+      }
+    }
+    if (p.lyricKit) {
+      if (p.lyricKit.sampleHangul) document.getElementById("hangulInput").value = p.lyricKit.sampleHangul;
+      if (p.lyricKit.sampleRomanized) document.getElementById("romanInput").value = p.lyricKit.sampleRomanized;
+      if (p.lyricKit.sampleEnglish) document.getElementById("engInput").value = p.lyricKit.sampleEnglish;
+      switchStageMode("lyric");
+    } else if (p.category === "Karaoke / Lyric") {
+      switchStageMode("lyric");
+    } else {
+      switchStageMode("title");
+    }
+
+    document.getElementById("kickerBadge").textContent = `${(p.category || "PRESET").toUpperCase()} // ${p.title.toUpperCase()}`;
+    updateStudio(true);
+  }
+
+  function updateStudio(shouldReplay = false) {
+    const root = document.documentElement;
+    const fontDisplay = document.getElementById("fontDisplay").value;
+    const surface = document.getElementById("surfaceSelect").value;
+    const entrance = document.getElementById("entranceSelect").value;
+    const dur = document.getElementById("durRange").value;
+    const delay = document.getElementById("delayRange").value;
+    const ease = document.getElementById("easeSelect").value;
+    const base = Number(document.getElementById("baseRange").value);
+    const ratio = Number(document.getElementById("ratioSelect").value);
+    const track = Number(document.getElementById("trackRange").value);
+
+    document.getElementById("durVal").textContent = `${dur}ms`;
+    document.getElementById("delayVal").textContent = `${delay}ms`;
+    document.getElementById("baseVal").textContent = `${base}px`;
+    document.getElementById("trackVal").textContent = `${track.toFixed(2)}em`;
+    document.getElementById("ratioBadge").textContent = `Ratio: ${ratio}`;
+
+    root.style.setProperty("--font-display", fontDisplay);
+    root.style.setProperty("--base-size", `${base}px`);
+    root.style.setProperty("--scale-ratio", ratio);
+    root.style.setProperty("--display-tracking", `${track}em`);
+    root.style.setProperty("--enter-name", entrance);
+    root.style.setProperty("--enter-duration", `${dur}ms`);
+    root.style.setProperty("--enter-delay", `${delay}ms`);
+    root.style.setProperty("--enter-ease", ease);
+
+    const titleEl = document.getElementById("specimenTitle");
+    const hangulEl = document.getElementById("stageHangul");
+    titleEl.textContent = document.getElementById("titleInput").value || "UNTITLED";
+    hangulEl.textContent = document.getElementById("hangulInput").value || "";
+    document.getElementById("stageRoman").textContent = document.getElementById("romanInput").value || "";
+    document.getElementById("stageEng").textContent = document.getElementById("engInput").value || "";
+
+    titleEl.className = `specimen-title ${surface}`;
+    hangulEl.className = `lyric-hangul ${surface}`;
+
+    // Compute 5-step Modular Type Scale
+    const steps = [
+      { label: "Display H1", pow: 3 },
+      { label: "Heading H2", pow: 2 },
+      { label: "Subhead H3", pow: 1 },
+      { label: "Body Base", pow: 0 },
+      { label: "Caption", pow: -1 }
+    ];
+    document.getElementById("scaleGrid").innerHTML = steps.map(s => {
+      const px = (base * Math.pow(ratio, s.pow)).toFixed(1);
+      const rem = (px / 16).toFixed(3);
+      return `<div class="scale-step"><strong>${s.label}</strong><br><span style="color:var(--accent-2);">${px}px</span> / ${rem}rem</div>`;
+    }).join("");
+
+    // Generate Copyable CSS Output
+    document.getElementById("cssOutput").value = `:root {
+  --font-display: ${fontDisplay};
+  --font-hangul: 'Noto Sans KR', sans-serif;
+  --font-roman: 'Plus Jakarta Sans', sans-serif;
+  --base-size: ${base}px;
+  --scale-ratio: ${ratio};
+  --display-tracking: ${track}em;
+  --enter-duration: ${dur}ms;
+  --enter-delay: ${delay}ms;
+  --enter-ease: ${ease};
+}
+
+.title-entrance {
+  font-family: var(--font-display);
+  letter-spacing: var(--display-tracking);
+  animation: ${entrance} var(--enter-duration) var(--enter-ease) var(--enter-delay) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title-entrance {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}`;
+
+    if (shouldReplay) replayEntrance();
+  }
+
+  function copyCssOutput() {
+    const out = document.getElementById("cssOutput");
+    out.select();
+    navigator.clipboard.writeText(out.value);
+    const status = document.getElementById("copyStatus");
+    status.textContent = "Copied CSS!";
+    setTimeout(() => { status.textContent = "Ready"; }, 1800);
+  }
+
+  async function initStudio() {
+    try {
+      const skinRes = await fetch("data/skins.json");
+      if (skinRes.ok) {
+        const data = await skinRes.json();
+        if (Array.isArray(data.skins) && data.skins.length) skinRegistry = data.skins;
+      }
+    } catch (_) {}
+
+    const skinSelect = document.getElementById("skinSelect");
+    skinSelect.innerHTML = skinRegistry.map(s => `<option value="${s.id}">${s.name}</option>`).join("");
+    applySkinById(localStorage.getItem("quanta_active_skin") || skinRegistry[0].id);
+
+    try {
+      const presetRes = await fetch("data/presets.json");
+      if (presetRes.ok) {
+        const loaded = await presetRes.json();
+        if (Array.isArray(loaded) && loaded.length) {
+          const ids = new Set(loaded.map(x => x.id));
+          presetRegistry = [...loaded, ...builtInPresets.filter(b => !ids.has(b.id))];
+        }
+      }
+    } catch (_) {}
+
+    const presetSelect = document.getElementById("presetSelect");
+    presetSelect.innerHTML = presetRegistry
+      .map(p => `<option value="${p.id}">[${p.category || "Preset"}] ${p.title}</option>`)
+      .join("");
+
+    updateStudio(true);
+  }
+
+  initStudio();
+</script>
+</body>
+</html>
