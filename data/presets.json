@@ -1,0 +1,41 @@
+[
+  {
+    "id": "cinema-anamorphic-01",
+    "title": "Anamorphic Title Curtain",
+    "category": "Cinema",
+    "fontFamily": "'Cinzel', serif",
+    "scaleRatio": 1.414,
+    "surfaceClass": "surface-gold-foil",
+    "entranceKeyframes": "anamorphicReveal",
+    "choreography": { "durationMs": 1100, "delayMs": 100, "easing": "cubic-bezier(0.22, 1, 0.36, 1)" },
+    "dateAdded": "2026-12-11"
+  },
+  {
+    "id": "game-hud-lockon-01",
+    "title": "Tactical HUD Lock-On",
+    "category": "Game",
+    "fontFamily": "'Press Start 2P', monospace",
+    "scaleRatio": 1.25,
+    "surfaceClass": "surface-crt-glow",
+    "entranceKeyframes": "hudSnap",
+    "choreography": { "durationMs": 650, "delayMs": 0, "easing": "steps(6, end)" },
+    "dateAdded": "2026-12-11"
+  },
+  {
+    "id": "klyric-ost-ballad-01",
+    "title": "K-Drama OST Triple-Track Lyric",
+    "category": "Karaoke / Lyric",
+    "fontFamily": "'Noto Sans KR', sans-serif",
+    "scaleRatio": 1.333,
+    "surfaceClass": "surface-aero-glass",
+    "entranceKeyframes": "lyricSoftRise",
+    "choreography": { "durationMs": 800, "delayMs": 80, "easing": "ease-out" },
+    "lyricKit": {
+      "scriptSupport": ["ko-KR", "romanized", "en"],
+      "sampleHangul": "별빛이 내리는 밤에",
+      "sampleRomanized": "Byeolbichi naerineun bame",
+      "sampleEnglish": "On the night the starlight falls"
+    },
+    "dateAdded": "2026-12-11"
+  }
+]
