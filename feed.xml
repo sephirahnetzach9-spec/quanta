@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+<channel>
+  <title>QUANTA // Typography &amp; Title Entrance Archive</title>
+  <link>https://sephirahnetzach9-spec.github.io/quanta/</link>
+  <description>New typography presets, cinematic title entrances, skins, and Korean lyric kits.</description>
+  <lastBuildDate>Fri, 11 Dec 2026 03:20:00 +0000</lastBuildDate>
+  <item>
+    <title>Starter Pack v1.0: Cinema, Game HUD &amp; K-Lyric Presets</title>
+    <link>https://sephirahnetzach9-spec.github.io/quanta/</link>
+    <guid isPermaLink="false">quanta-v1-starter</guid>
+    <pubDate>Fri, 11 Dec 2026 03:20:00 +0000</pubDate>
+    <description>Initialized Quanta repository with 4 switchable Winamp-style skins and starter title entrance presets.</description>
+  </item>
+</channel>
+</rss>
