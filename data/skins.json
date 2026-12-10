@@ -1,0 +1,49 @@
+{
+  "defaultSkin": "quanta-starter",
+  "skins": [
+    {
+      "id": "quanta-starter",
+      "name": "Quanta Cyber-Shrine (Starter Pack)",
+      "bg": "#080614",
+      "panel": "#120e29",
+      "accent": "#00f5d4",
+      "secondary": "#ff2a85",
+      "gold": "#fee440",
+      "text": "#f4eeff",
+      "radius": "12px"
+    },
+    {
+      "id": "kawaii-milk",
+      "name": "Strawberry Milk Pastel",
+      "bg": "#fff0f6",
+      "panel": "#ffffff",
+      "accent": "#ff5ca8",
+      "secondary": "#9b5de5",
+      "gold": "#ffb703",
+      "text": "#2b193d",
+      "radius": "20px"
+    },
+    {
+      "id": "frutiger-aero",
+      "name": "2006 Aero Glass",
+      "bg": "#d8f3ff",
+      "panel": "rgba(255, 255, 255, 0.85)",
+      "accent": "#0096c7",
+      "secondary": "#52b788",
+      "gold": "#ffd166",
+      "text": "#032b43",
+      "radius": "16px"
+    },
+    {
+      "id": "winamp-classic",
+      "name": "Classic 90s Winamp Deck",
+      "bg": "#191923",
+      "panel": "#292938",
+      "accent": "#00ff00",
+      "secondary": "#d4af37",
+      "gold": "#ffea00",
+      "text": "#e0e0e0",
+      "radius": "2px"
+    }
+  ]
+}
