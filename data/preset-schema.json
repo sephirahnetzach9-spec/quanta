@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QuantaUniversalPreset",
+  "type": "object",
+  "required": ["id", "name", "categories", "tokens", "motion", "effect"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "name": { "type": "string", "minLength": 4, "maxLength": 90 },
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "enum": ["cinema", "hud", "lyric", "editorial", "motion-ui", "entropic-bleed"] }
+    },
+    "tokens": {
+      "type": "object",
+      "required": ["basePx", "ratio", "trackingEm"],
+      "properties": {
+        "basePx": { "type": "number", "minimum": 12, "maximum": 24 },
+        "ratio": { "type": "number", "minimum": 1.125, "maximum": 1.618 },
+        "trackingEm": { "type": "number", "minimum": -0.05, "maximum": 0.3 },
+        "fontDisplay": { "type": "string" },
+        "surfaceClass": { "type": "string" }
+      }
+    },
+    "motion": {
+      "type": "object",
+      "required": ["actInMs", "actSustainMs", "actOutMs", "easing", "splitMode", "staggerMs"],
+      "properties": {
+        "actInMs": { "type": "number", "minimum": 150, "maximum": 4000 },
+        "actSustainMs": { "type": "number", "minimum": 0, "maximum": 8000 },
+        "actOutMs": { "type": "number", "minimum": 0, "maximum": 3000 },
+        "easing": { "type": "string" },
+        "splitMode": { "enum": ["line", "word", "char", "syllable"] },
+        "staggerMs": { "type": "number", "minimum": 0, "maximum": 200 }
+      }
+    },
+    "effect": {
+      "type": "object",
+      "required": ["id", "speedSec", "intensityPct"],
+      "properties": {
+        "id": { "type": "string" },
+        "speedSec": { "type": "number", "minimum": 0.4, "maximum": 12 },
+        "intensityPct": { "type": "number", "minimum": 0, "maximum": 100 }
+      }
+    }
+  }
+}
