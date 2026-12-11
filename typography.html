@@ -1035,5 +1035,24 @@
 
   initStudio();
 </script>
+  <div id="gate-readout" style="font-family: monospace; font-size: 12px; margin-top: 8px;"></div>
+
+<script type="module">
+  import { evaluatePresetCandidate } from "./js/preset-gate.js";
+
+  const readoutEl = document.getElementById("gate-readout");
+  const sampleCandidate = {
+    tokens: { basePx: 16, ratio: 1.333, trackingEm: 0.04 },
+    motion: { actInMs: 950, staggerMs: 35 },
+    effect: { intensityPct: 45 }
+  };
+
+  const result = evaluatePresetCandidate(sampleCandidate, []);
+  if (readoutEl) {
+    readoutEl.textContent =
+      `Gate: eligible=${result.repoEligible} | tier=${result.tier || "none"} | ` +
+      `bleed=${result.bleedScore ?? "-"} | drift=${result.driftScore ?? "-"} (${result.reason})`;
+  }
+</script>
 </body>
 </html>
