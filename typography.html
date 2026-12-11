@@ -1041,18 +1041,90 @@
   import { evaluatePresetCandidate } from "./js/preset-gate.js";
 
   const readoutEl = document.getElementById("gate-readout");
-  const sampleCandidate = {
-    tokens: { basePx: 16, ratio: 1.333, trackingEm: 0.04 },
-    motion: { actInMs: 950, staggerMs: 35 },
-    effect: { intensityPct: 45 }
-  };
+  let repoPresets = [];
 
-  const result = evaluatePresetCandidate(sampleCandidate, []);
-  if (readoutEl) {
-    readoutEl.textContent =
-      `Gate: eligible=${result.repoEligible} | tier=${result.tier || "none"} | ` +
-      `bleed=${result.bleedScore ?? "-"} | drift=${result.driftScore ?? "-"} (${result.reason})`;
+  fetch("data/presets.json", { cache: "no-store" })
+    .then((res) => (res.ok ? res.json() : []))
+    .then((items) => {
+      repoPresets = Array.isArray(items) ? items : [];
+      syncLiveGateReadout();
+    })
+    .catch(() => syncLiveGateReadout());
+
+  function buildLiveCandidate() {
+    const basePx = Number(document.getElementById("baseRange")?.value ?? 16);
+    const ratio = Number(document.getElementById("ratioSelect")?.value ?? 1.333);
+    const trackingEm = Number(document.getElementById("trackRange")?.value ?? 0.06);
+    const actInMs = Number(document.getElementById("durRange")?.value ?? 1000);
+    const actOutMs = Math.max(200, Math.round(actInMs * 0.6));
+    const intensityPct = Number(document.getElementById("fxIntensity")?.value ?? 35);
+    const speedSec = Number(document.getElementById("fxSpeed")?.value ?? 3.0);
+
+    // Derived stagger in 0-200ms range from entrance duration & intensity
+    const staggerMs = Math.min(
+      200,
+      Math.max(0, Math.round((actInMs / 2400) * 90 + (intensityPct / 100) * 60))
+    );
+
+    return {
+      id: "live-studio-mix",
+      name: document.getElementById("titleInput")?.value?.trim() || "Live Studio Mix",
+      categories: ["cinema", "lyric", "hud", "motion-ui"],
+      tokens: {
+        basePx,
+        ratio,
+        trackingEm,
+        fontDisplay: document.getElementById("fontDisplay")?.value || "'Cinzel Decorative', serif",
+        surfaceClass: document.getElementById("surfaceSelect")?.value || "surface-gold-foil"
+      },
+      motion: {
+        actInMs,
+        actSustainMs: 1400,
+        actOutMs,
+        easing: document.getElementById("easeSelect")?.value || "cubic-bezier(0.22, 1, 0.36, 1)",
+        splitMode: "word",
+        staggerMs
+      },
+      effect: {
+        id: document.getElementById("fxPreset")?.value || "qw97-soft",
+        speedSec,
+        intensityPct
+      }
+    };
   }
+
+  function describeForBeginners(result) {
+    if (!result.repoEligible) {
+      const reasonMap = {
+        HARD_BOUNDS_BREACH: "a slider or setting is outside safe preset limits",
+        PROPORTION_DRIFT_EXCEEDED: "type size, scale, or spacing is pushed far from standard balance",
+        HIGH_FLICKER_ENTROPY_RISK: "fast timing + high intensity may feel too intense or flickery",
+        DUPLICATE_PROXIMITY: "very close to an existing preset already in the library"
+      };
+      const why = reasonMap[result.reason] || result.reason;
+      return `Local Only (still plays live for you) — ${why}.`;
+    }
+
+    const vibe =
+      result.tier === "entropic-bleed"
+        ? "Bold Creative Mix (extra motion/flair while staying safe)"
+        : "Balanced Pro Standard (clean, steady proportions)";
+
+    return `Repo Eligible • ${vibe} | Balance: ${result.driftScore} • Flair: ${result.bleedScore}`;
+  }
+
+  function syncLiveGateReadout() {
+    if (!readoutEl) return;
+    const candidate = buildLiveCandidate();
+    const verdict = evaluatePresetCandidate(candidate, repoPresets);
+    readoutEl.textContent = describeForBeginners(verdict);
+  }
+
+  ["input", "change"].forEach((evtName) => {
+    document.addEventListener(evtName, syncLiveGateReadout);
+  });
+
+  syncLiveGateReadout();
 </script>
 </body>
 </html>
