@@ -397,6 +397,15 @@
       color: var(--accent-2);
       resize: vertical;
     }
+
+    textarea.pack-box {
+      width: 100%;
+      min-height: 120px;
+      font-size: 10.5px;
+      line-height: 1.4;
+      color: var(--text-color);
+      resize: vertical;
+    }
   </style>
 </head>
 <body>
@@ -417,7 +426,7 @@
   </div>
 
   <div class="workspace">
-    <!-- LEFT COLUMN: ONTOLOGICAL CONTROLS -->
+    <!-- LEFT COLUMN: ONTOLOGICAL CONTROLS + EFFECT PACKER -->
     <div class="controls-col">
 
       <!-- 1. REPOSITORY & GENRE PRESETS -->
@@ -533,6 +542,47 @@
         </div>
       </div>
 
+      <!-- 5. KEYFRAME & EFFECT PACKER -->
+      <div class="card" id="effectPackerCard">
+        <h2 class="card-title">
+          <span>05. KEYFRAME &amp; EFFECT PACKER</span>
+          <span id="packStatus" style="color:var(--accent-2);font-size:11px;">PACK</span>
+        </h2>
+
+        <div class="two-col">
+          <div class="field">
+            <label>Effect Snippet</label>
+            <select id="fxPreset" onchange="updateEffectPack()">
+              <option value="qw97-soft">qW97 Yang-Mills (Tuned)</option>
+              <option value="qw97-raw">qW97 Yang-Mills (Full 180°)</option>
+              <option value="bio-plume">Bioluminescent Gas Plume</option>
+              <option value="cinema-sweep">Cinema Light Sweep</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Speed <span id="fxSpeedVal">3.0s</span></label>
+            <input type="range" id="fxSpeed" min="0.8" max="8" step="0.2" value="3.0" oninput="updateEffectPack()" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Intensity / Dial <span id="fxIntVal">35%</span></label>
+          <input type="range" id="fxIntensity" min="10" max="100" step="5" value="35" oninput="updateEffectPack()" />
+        </div>
+
+        <!-- LIVE SWATCH PREVIEW -->
+        <div id="fxLiveBadge" style="padding:10px;margin:8px 0;border-radius:8px;border:1px solid var(--accent);background:#120b24;text-align:center;font-weight:bold;font-size:11px;">
+          ✦ LIVE EFFECT PACK SWATCH ✦
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+          <button class="btn btn-primary" onclick="copyEffectPack('html')">📦 COPY HTML+CSS PACK</button>
+          <button class="btn" onclick="copyEffectPack('json')">{ } COPY JSON</button>
+        </div>
+
+        <textarea class="pack-box" id="fxPackOutput" readonly></textarea>
+      </div>
+
     </div>
 
     <!-- RIGHT COLUMN: LIVE STAGE, SCALE LADDER & CODE EXPORT -->
@@ -588,6 +638,8 @@
     </div>
   </div>
 </div>
+
+<style id="fxDynamicStyle"></style>
 
 <script>
   const fallbackSkins = [
@@ -696,6 +748,8 @@
   let skinRegistry = [...fallbackSkins];
   let presetRegistry = [...builtInPresets];
   let currentMode = "title";
+  let currentPackHtml = "";
+  let currentPackJson = "";
 
   function applySkinById(skinId) {
     const skin = skinRegistry.find(s => s.id === skinId) || skinRegistry[0];
@@ -818,7 +872,6 @@
     titleEl.className = `specimen-title ${surface}`;
     hangulEl.className = `lyric-hangul ${surface}`;
 
-    // Compute 5-step Modular Type Scale
     const steps = [
       { label: "Display H1", pow: 3 },
       { label: "Heading H2", pow: 2 },
@@ -832,7 +885,6 @@
       return `<div class="scale-step"><strong>${s.label}</strong><br><span style="color:var(--accent-2);">${px}px</span> / ${rem}rem</div>`;
     }).join("");
 
-    // Generate Copyable CSS Output
     document.getElementById("cssOutput").value = `:root {
   --font-display: ${fontDisplay};
   --font-hangul: 'Noto Sans KR', sans-serif;
@@ -861,6 +913,82 @@
 }`;
 
     if (shouldReplay) replayEntrance();
+  }
+
+  function updateEffectPack() {
+    const preset = document.getElementById("fxPreset").value;
+    const speed = Number(document.getElementById("fxSpeed").value).toFixed(1);
+    const intensity = Number(document.getElementById("fxIntensity").value);
+    const ratio = (intensity / 100).toFixed(2);
+    const deg = Math.round(180 * (intensity / 100));
+
+    document.getElementById("fxSpeedVal").textContent = `${speed}s`;
+    document.getElementById("fxIntVal").textContent = `${intensity}%`;
+
+    let keyframeCss = "";
+    let ruleCss = "";
+    let className = "quanta-fx";
+
+    if (preset === "qw97-soft" || preset === "qw97-raw") {
+      const inv = preset === "qw97-raw" ? "1" : (0.35 * (intensity / 100)).toFixed(2);
+      const rot = preset === "qw97-raw" ? 180 : deg;
+      className = "quanta-qw97";
+      keyframeCss = `@keyframes qW97Pack {
+  0%, 100% { filter: invert(0) hue-rotate(0deg); }
+  50% { filter: invert(${inv}) hue-rotate(${rot}deg); }
+}`;
+      ruleCss = `.${className} {
+  animation: qW97Pack ${speed}s ease-in-out infinite;
+}`;
+    } else if (preset === "bio-plume") {
+      className = "quanta-bio-plume";
+      keyframeCss = `@keyframes bioPlumePack {
+  0%, 100% { box-shadow: 0 0 8px rgba(0, 245, 212, 0.25); transform: scale(1); }
+  50% { box-shadow: 0 0 ${Math.round(26 * ratio)}px rgba(232, 121, 249, 0.75); transform: scale(${(1 + 0.04 * ratio).toFixed(3)}); }
+}`;
+      ruleCss = `.${className} {
+  animation: bioPlumePack ${speed}s ease-in-out infinite;
+}`;
+    } else {
+      className = "quanta-cinema-sweep";
+      keyframeCss = `@keyframes cinemaSweepPack {
+  0% { background-position: -150% 0; }
+  100% { background-position: 250% 0; }
+}`;
+      ruleCss = `.${className} {
+  background-image: linear-gradient(115deg, transparent 35%, rgba(0, 245, 212, ${(0.45 * ratio).toFixed(2)}) 50%, transparent 65%);
+  background-size: 200% 100%;
+  animation: cinemaSweepPack ${speed}s linear infinite;
+}`;
+    }
+
+    const fullCss = `${keyframeCss}\n\n${ruleCss}\n\n@media (prefers-reduced-motion: reduce) {\n  .${className} { animation: none !important; filter: none !important; }\n}`;
+
+    document.getElementById("fxDynamicStyle").textContent = fullCss;
+    const badge = document.getElementById("fxLiveBadge");
+    badge.className = className;
+
+    currentPackHtml = `<style>\n${fullCss}\n</style>\n<div class="${className}">Your Styled Content</div>`;
+    currentPackJson = JSON.stringify({
+      id: `${preset}-${intensity}`,
+      effect: preset,
+      speedSec: Number(speed),
+      intensityPct: intensity,
+      className
+    }, null, 2);
+
+    document.getElementById("fxPackOutput").value = currentPackHtml;
+  }
+
+  function copyEffectPack(type) {
+    const text = type === "json" ? currentPackJson : currentPackHtml;
+    const box = document.getElementById("fxPackOutput");
+    box.value = text;
+    box.select();
+    navigator.clipboard.writeText(text);
+    const status = document.getElementById("packStatus");
+    status.textContent = "COPIED!";
+    setTimeout(() => { status.textContent = "PACK"; }, 1800);
   }
 
   function copyCssOutput() {
@@ -902,6 +1030,7 @@
       .join("");
 
     updateStudio(true);
+    updateEffectPack();
   }
 
   initStudio();
